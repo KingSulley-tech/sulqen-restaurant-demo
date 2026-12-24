@@ -46,6 +46,23 @@ Each later push to that branch updates the site. To undo a release, open **Deplo
 
 No passwords or keys are needed. Netlify supplies the site's address in a variable called `URL`, which the build uses for share images, structured data and, when search is allowed, the sitemap. After changing to your own domain, deploy once more so those pick it up. To see them locally, run `URL=https://example.com npm run build`.
 
+## Put it online with Cloudflare Pages
+
+This is a second option. The Netlify setup keeps working either way. Button names may differ slightly.
+
+1. In Cloudflare, open **Workers & Pages**, create a **Pages** project and connect it to Git. Make sure you choose Pages, not Workers.
+2. Connect GitHub and pick this repository.
+3. Choose `main` as the production branch and enter these settings:
+   - Framework preset: **None**
+   - Build command: `npm run check`
+   - Build output directory: `dist`
+4. Under **Environment variables**, add `URL` with the site's full address, such as `https://your-project.pages.dev`. Shared links need it to show their picture.
+5. Deploy. If a test fails, nothing goes online.
+
+If the address changes, update `URL` and deploy again. If the build log shows a Node version older than 22.22, add a variable called `NODE_VERSION` with the value `22.22.0`.
+
+Cloudflare doesn't read the security and caching headers in `netlify.toml`, so the build adds the same ones from `scripts/cloudflare-headers.js`. Change both files together. A test fails if they differ.
+
 ## Search engines
 
 For now the site asks Google and other search engines not to list it. Anyone with the link can still open and share it. To allow listing later, set `listedInSearch` to `true` in `src/data/pages.ts` and deploy again. That also creates the sitemap.
@@ -64,6 +81,7 @@ For now the site asks Google and other search engines not to list it. Anyone wit
 - `src/styles/tones.css`: how colours adapt to dark and pale sections
 - `src/routes.tsx`: connects web addresses to pages
 - `netlify.toml`: Netlify build and security settings
+- `scripts/cloudflare-headers.js`: the same security settings for Cloudflare Pages
 
 To add a page, add it to `src/routes.tsx` and `src/data/pages.ts`, and to the list at the top of `scripts/prerender.js`.
 
@@ -78,7 +96,7 @@ The idea comes from the name: ashlar is stone cut square and laid with fine join
 
 ## Using it for a real restaurant
 
-Replace the details in `src/data`, connect the reservation form to a booking service, allow that service in the `Content-Security-Policy` in `netlify.toml`, and remove the demonstration notices. The site also needs a privacy notice once it collects personal details.
+Replace the details in `src/data`, connect the reservation form to a booking service, allow that service in the `Content-Security-Policy` in `netlify.toml` and `scripts/cloudflare-headers.js`, and remove the demonstration notices. The site also needs a privacy notice once it collects personal details.
 
 ## Credits
 
