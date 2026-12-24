@@ -2,7 +2,7 @@
 
 Premium restaurant website demonstration built by SULQEN Creative Technology Studio. Ashlar is a fictional modern wood-fire restaurant.
 
-**Status:** Stage 1, foundation. The page designs are still to come.
+**Status:** Stage 2, design system. The page designs are still to come.
 
 ## Run it on your computer
 
@@ -25,12 +25,25 @@ Then open the address shown in the terminal, usually http://localhost:5173.
 | `npm run preview` | Shows the finished website locally, after building |
 | `npm run format`  | Tidies the code layout                             |
 
+## Design system
+
+Open `/design-system` to see every colour, text style and component. The idea comes from the name: ashlar is stone cut square and laid with fine joints.
+
+- Blocks and photos are square. Only controls have a 2px radius.
+- Ember marks actions, the current page and errors. It is never decoration.
+- Depth comes from tone. The one shadow is for floating layers.
+- Use tokens and tones instead of one-off colours and sizes.
+
+Photo credits are in `src/assets/photos/CREDITS.md`.
+
 ## Where things are
 
 - `src/pages`: one file per page
-- `src/components`: reusable parts
-- `src/data`: restaurant name and navigation links
-- `src/styles/index.css`: colours and fonts
+- `src/components/ui`: reusable parts, such as buttons and cards
+- `src/sections`: large page blocks
+- `src/data`: dishes, photos, restaurant name and navigation links
+- `src/styles/tokens.css`: colours, type, spacing and shapes
+- `src/styles/tones.css`: how colours adapt to dark and pale sections
 - `src/routes.tsx`: connects web addresses to pages
 - `netlify.toml`: Netlify build settings
 

@@ -1,0 +1,62 @@
+/*
+ * Tones: the three surfaces a section can sit on. Components ask for a role
+ * ("ink", "muted", "action") and the tone supplies the right colour, so every
+ * component works on every surface.
+ */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-block: var(--block);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-joint: var(--joint);
+  --color-accent: var(--accent);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+}
+
+@utility tone-charcoal {
+  --surface: var(--color-charcoal);
+  --block: var(--color-soot);
+  --ink: var(--color-ivory);
+  --muted: var(--color-ash);
+  --joint: rgb(243 236 224 / 0.16);
+  --accent: var(--color-ember);
+  --action: var(--color-ember);
+  --action-hover: var(--color-ember-bright);
+  --on-action: var(--color-charcoal);
+  color-scheme: dark;
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+@utility tone-soot {
+  --surface: var(--color-soot);
+  --block: var(--color-charcoal);
+  --ink: var(--color-ivory);
+  --muted: var(--color-ash);
+  --joint: rgb(243 236 224 / 0.16);
+  --accent: var(--color-ember);
+  --action: var(--color-ember);
+  --action-hover: var(--color-ember-bright);
+  --on-action: var(--color-charcoal);
+  color-scheme: dark;
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+/* On pale stone the fire is out: buttons turn charcoal, accents deepen. */
+@utility tone-ivory {
+  --surface: var(--color-ivory);
+  --block: var(--color-limestone);
+  --ink: var(--color-charcoal);
+  --muted: var(--color-smoke);
+  --joint: rgb(23 21 19 / 0.2);
+  --accent: var(--color-ember-deep);
+  --action: var(--color-charcoal);
+  --action-hover: var(--color-smoke);
+  --on-action: var(--color-ivory);
+  color-scheme: light;
+  background-color: var(--surface);
+  color: var(--ink);
+}

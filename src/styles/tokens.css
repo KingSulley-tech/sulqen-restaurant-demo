@@ -1,0 +1,70 @@
+/*
+ * Design tokens: every colour, size and shape used by Ashlar.
+ * Tailwind turns each one into classes, e.g. bg-ember, text-title, py-section.
+ * "initial" removes Tailwind's stock values so only these can be used.
+ */
+@theme {
+  /* Colour: dark stone, pale stone, one fire. */
+  --color-*: initial;
+  --color-charcoal: #171513;
+  --color-soot: #23201d;
+  --color-smoke: #635b52;
+  --color-ash: #aba298;
+  --color-limestone: #e4dac9;
+  --color-ivory: #f3ece0;
+  --color-ember: #e0703f;
+  --color-ember-bright: #ec8658;
+  --color-ember-deep: #9c3d15;
+
+  --font-*: initial;
+  --font-display: 'Newsreader Variable', Georgia, serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+
+  /*
+   * Type: each size grows smoothly from a 320px phone to a 1440px desktop.
+   * Serif sizes: display, title, heading, subheading. Sans: lead, body, small.
+   */
+  --text-*: initial;
+  --text-display: clamp(4rem, 2.29rem + 8.57vw, 10rem);
+  --text-display--line-height: 0.9;
+  --text-display--letter-spacing: -0.045em;
+  --text-display--font-weight: 360;
+  --text-title: clamp(2.75rem, 2.04rem + 3.57vw, 5.25rem);
+  --text-title--line-height: 0.98;
+  --text-title--letter-spacing: -0.035em;
+  --text-title--font-weight: 380;
+  --text-heading: clamp(1.875rem, 1.625rem + 1.25vw, 2.75rem);
+  --text-heading--line-height: 1.1;
+  --text-heading--letter-spacing: -0.022em;
+  --text-heading--font-weight: 400;
+  --text-subheading: clamp(1.375rem, 1.3rem + 0.36vw, 1.625rem);
+  --text-subheading--line-height: 1.22;
+  --text-subheading--letter-spacing: -0.012em;
+  --text-subheading--font-weight: 420;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.36vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+
+  /* Space: Tailwind's 4px steps for details, these for layout. */
+  --spacing-joint: 0.25rem;
+  --spacing-gutter: clamp(1.25rem, 0.18rem + 5.36vw, 5rem);
+  --spacing-group: clamp(2.5rem, 2.07rem + 2.14vw, 4rem);
+  --spacing-section: clamp(5rem, 3.57rem + 7.14vw, 10rem);
+  --container-page: 90rem;
+
+  /* Shape: blocks are square. Only things you press or type in are eased. */
+  --radius-*: initial;
+  --radius-control: 2px;
+
+  /* Shadow: only for layers that float above the page, such as a menu. */
+  --shadow-*: initial;
+  --shadow-float: 0 1.5rem 4rem -0.75rem rgb(0 0 0 / 0.6);
+
+  /* Movement: brief at first, then settling. */
+  --ease-settle: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: var(--ease-settle);
+}

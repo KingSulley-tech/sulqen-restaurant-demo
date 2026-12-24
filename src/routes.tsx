@@ -35,6 +35,13 @@ export const routes: RouteObject[] = [
             .ReservationsPage,
         }),
       },
+      {
+        path: 'design-system',
+        lazy: async () => ({
+          Component: (await import('./pages/DesignSystemPage.tsx'))
+            .DesignSystemPage,
+        }),
+      },
       { path: '*', Component: NotFoundPage },
     ],
   },

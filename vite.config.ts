@@ -6,6 +6,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   test: {
     environment: 'jsdom',
+    // Let the contrast test read the real stylesheets.
+    css: true,
     setupFiles: './src/test/setup.ts',
   },
 })

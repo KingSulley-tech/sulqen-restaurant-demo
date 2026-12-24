@@ -1,40 +1,23 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/newsreader/opsz.css';
 @import '@fontsource-variable/instrument-sans/wght.css';
-
-/*
- * Design tokens: the one place where Ashlar's colours and fonts are defined.
- * Tailwind turns each colour into classes, e.g. bg-charcoal, text-ivory.
- */
-@theme {
-  /* Remove Tailwind's stock palette so only brand colours can be used. */
-  --color-*: initial;
-  --color-charcoal: #171513;
-  --color-soot: #23201d;
-  --color-ash: #aba298;
-  --color-ivory: #f3ece0;
-  --color-ember: #e0703f;
-
-  --font-display: 'Newsreader Variable', Georgia, serif;
-  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
-
-  /* Grows smoothly from phone to desktop. */
-  --text-title: clamp(3.25rem, 1.9rem + 6.4vw, 8rem);
-  --text-title--line-height: 0.95;
-  --text-title--letter-spacing: -0.035em;
-}
+@import './tokens.css';
+@import './tones.css';
 
 @layer base {
   html {
     background-color: var(--color-charcoal);
-    color: var(--color-ivory);
-    color-scheme: dark;
     -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
+    @apply tone-charcoal;
     min-height: 100svh;
     font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
   }
 
   h1,
@@ -48,7 +31,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ember);
+    outline: 2px solid var(--accent);
     outline-offset: 4px;
   }
 
@@ -56,10 +39,40 @@
     background-color: var(--color-ember);
     color: var(--color-charcoal);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
 /* Page edges: roomy, and clear of phone notches. */
 @utility page-gutter {
-  padding-left: max(clamp(1.25rem, 5vw, 5rem), env(safe-area-inset-left));
-  padding-right: max(clamp(1.25rem, 5vw, 5rem), env(safe-area-inset-right));
+  padding-left: max(var(--spacing-gutter), env(safe-area-inset-left));
+  padding-right: max(var(--spacing-gutter), env(safe-area-inset-right));
+}
+
+/*
+ * Blocks laid like ashlar masonry. On a phone they stack. From tablet up they
+ * form rows of two whose joints never line up: 7 + 5 columns, then 5 + 7.
+ */
+@utility courses {
+  display: grid;
+  gap: var(--spacing-joint);
+
+  @variant md {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+
+    > * {
+      grid-column: span 5;
+    }
+
+    > :nth-child(4n + 1),
+    > :nth-child(4n) {
+      grid-column: span 7;
+    }
+  }
 }

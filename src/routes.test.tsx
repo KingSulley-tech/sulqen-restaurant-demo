@@ -14,6 +14,7 @@ describe('page addresses', () => {
     ['/menu', 'Menu', 'Menu | Ashlar'],
     ['/story', 'Our Story', 'Our Story | Ashlar'],
     ['/reservations', 'Reservations', 'Reservations | Ashlar'],
+    ['/design-system', 'Ashlar', 'Design system | Ashlar'],
     ['/no-such-page', 'Page not found', 'Page not found | Ashlar'],
   ])('%s shows "%s"', async (path, heading, title) => {
     openPage(path)
