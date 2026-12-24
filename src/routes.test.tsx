@@ -16,10 +16,14 @@ function openPage(path: string) {
 
 describe('page addresses', () => {
   it.each([
-    ['/', 'Cooked over oak', 'Ashlar | Modern wood-fire restaurant'],
-    ['/menu', 'Menu', 'Menu | Ashlar'],
-    ['/story', 'Built around a fire', 'Our Story | Ashlar'],
-    ['/reservations', 'Reservations', 'Reservations | Ashlar'],
+    ['/', 'Cooked over oak', 'Ashlar | Modern wood-fire restaurant in Accra'],
+    ['/menu', 'Menu', 'Wood-fire menu | Ashlar, Accra'],
+    [
+      '/story',
+      'Built around a fire',
+      'Our story, built around a fire | Ashlar',
+    ],
+    ['/reservations', 'Reservations', 'Reservations demonstration | Ashlar'],
     ['/design-system', 'Ashlar', 'Design system | Ashlar'],
     ['/no-such-page', 'Page not found', 'Page not found | Ashlar'],
   ])('%s shows "%s"', async (path, heading, title) => {
@@ -27,7 +31,7 @@ describe('page addresses', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: heading }),
     ).toBeTruthy()
-    expect(document.title).toBe(title)
+    await waitFor(() => expect(document.title).toBe(title))
   })
 
   it('moves focus to the new page after following a link', async () => {

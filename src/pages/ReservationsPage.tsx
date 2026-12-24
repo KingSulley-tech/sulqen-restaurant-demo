@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useLocation } from 'react-router'
-import { PageMeta } from '../components/layout/PageMeta.tsx'
 import { DetailList } from '../components/ui/DetailList.tsx'
 import { Photo } from '../components/ui/Photo.tsx'
 import { emptyEnquiry, type Enquiry } from '../data/enquiry.ts'
@@ -22,13 +21,9 @@ export function ReservationsPage() {
 
   return (
     <>
-      <PageMeta
-        title="Reservations"
-        description="Try the demonstration reservation enquiry for Ashlar, a fictional wood-fire restaurant in Accra. No booking is made."
-      />
       <div className="pt-group page-gutter pb-section lg:pt-section">
         <div className="mx-auto grid max-w-page gap-x-16 gap-y-section lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <h1 className="font-display text-title">Reservations</h1>
             <p className="mt-6 mb-group border border-joint bg-block p-5 md:p-7">
               <strong className="font-medium">This is a demonstration.</strong>{' '}

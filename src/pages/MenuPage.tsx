@@ -1,4 +1,3 @@
-import { PageMeta } from '../components/layout/PageMeta.tsx'
 import { Photo } from '../components/ui/Photo.tsx'
 import { photos } from '../data/photos.ts'
 import { MenuList } from '../sections/menu/MenuList.tsx'
@@ -7,10 +6,6 @@ import { ReserveInvite } from '../sections/ReserveInvite.tsx'
 export function MenuPage() {
   return (
     <>
-      <PageMeta
-        title="Menu"
-        description="The menu at Ashlar, a fictional wood-fire restaurant in Accra: small plates, fish and meat over embers, sides, desserts and drinks."
-      />
       <div className="grid gap-joint pb-joint lg:grid-cols-12">
         <div className="flex flex-col justify-end pt-group pr-gutter pb-group bleed-start lg:col-span-7 lg:pt-section">
           <h1 className="font-display text-display">Menu</h1>

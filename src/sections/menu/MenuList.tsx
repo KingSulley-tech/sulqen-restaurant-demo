@@ -93,7 +93,7 @@ export function MenuList() {
           <p
             aria-live="polite"
             className="mb-group text-small text-muted"
-          >{`${count} ${count === 1 ? 'dish' : 'dishes'}. Prices in Ghana cedis.`}</p>
+          >{`${count} ${count === 1 ? 'dish' : 'dishes'}. Sample prices in Ghana cedis.`}</p>
           {count === 0 ? (
             <div className="py-group">
               <p className="max-w-[24ch] font-display text-heading">

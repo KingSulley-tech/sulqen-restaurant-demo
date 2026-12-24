@@ -15,7 +15,12 @@ export function Opening() {
           </p>
         </div>
       </div>
-      <Photo photo={photos.firewood} shape="wide" sizes="100vw" priority />
+      <Photo
+        photo={photos.firewood}
+        shape="wide"
+        sizes="(min-width: 768px) 100vw, 75vw"
+        priority
+      />
     </header>
   )
 }

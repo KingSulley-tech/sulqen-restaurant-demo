@@ -5,6 +5,7 @@ import {
   TextAreaField,
   TextField,
 } from '../../components/ui/Field.tsx'
+import { useOpenedAt } from '../../data/useOpenedAt.ts'
 import { bookingRange, guestOptions, timesOn } from '../../data/booking.ts'
 import {
   checkEnquiry,
@@ -22,15 +23,15 @@ type EnquiryFormProps = {
 
 /** Checks each answer when you leave it, and everything when you send. */
 export function EnquiryForm({ initial, onComplete }: EnquiryFormProps) {
-  const [today] = useState(() => new Date())
+  const today = useOpenedAt()
   const [enquiry, setEnquiry] = useState(initial)
   const [visited, setVisited] = useState<Partial<Record<string, boolean>>>({})
   const [attempts, setAttempts] = useState(0)
   const formRef = useRef<HTMLFormElement>(null)
 
-  const { first, last } = bookingRange(today)
+  const range = today && bookingRange(today)
   const times = timesOn(enquiry.date)
-  const problems = checkEnquiry(enquiry, today)
+  const problems = today ? checkEnquiry(enquiry, today) : {}
   const problemCount = Object.keys(problems).length
 
   // After a failed attempt, go to the first answer that needs attention.
@@ -80,8 +81,8 @@ export function EnquiryForm({ initial, onComplete }: EnquiryFormProps) {
             label="Date"
             hint="Dinner is served Tuesday to Saturday"
             type="date"
-            min={first}
-            max={last}
+            min={range?.first}
+            max={range?.last}
             required
             {...bind('date')}
           />
@@ -158,9 +159,12 @@ export function EnquiryForm({ initial, onComplete }: EnquiryFormProps) {
             : ''}
         </p>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-          <Button type="submit">Send demo enquiry</Button>
+          <Button type="submit" waiting={!today}>
+            Send demo enquiry
+          </Button>
           <p className="text-small text-muted">
             Nothing is sent, saved or booked.
+            <noscript> This form needs JavaScript.</noscript>
           </p>
         </div>
       </div>

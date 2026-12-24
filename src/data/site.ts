@@ -30,9 +30,8 @@ export const contact = {
   email: 'hello@ashlar.example',
 }
 
-/** Placeholders: each opens the network's front page until accounts exist. */
-export const social = [
-  { label: 'Instagram', href: 'https://www.instagram.com/' },
-  { label: 'Facebook', href: 'https://www.facebook.com/' },
-  { label: 'TikTok', href: 'https://www.tiktok.com/' },
-]
+/**
+ * Placeholders. Shown as plain words until the accounts exist; then give each
+ * one its address and turn it into a link in SiteFooter.
+ */
+export const social = ['Instagram', 'Facebook', 'TikTok']

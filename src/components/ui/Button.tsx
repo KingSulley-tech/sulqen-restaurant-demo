@@ -8,7 +8,7 @@ import { Link } from 'react-router'
 type ButtonVariant = 'primary' | 'secondary'
 
 const shared =
-  'inline-flex min-h-13 cursor-pointer items-center justify-center rounded-control border px-7 py-3 text-center text-body font-medium transition-colors disabled:cursor-not-allowed disabled:border-joint disabled:bg-transparent disabled:text-muted'
+  'inline-flex min-h-13 cursor-pointer items-center justify-center rounded-control border px-7 py-3 text-center text-body font-medium transition-colors not-data-waiting:disabled:cursor-not-allowed not-data-waiting:disabled:border-joint not-data-waiting:disabled:bg-transparent not-data-waiting:disabled:text-muted'
 
 const variants: Record<ButtonVariant, string> = {
   primary:
@@ -18,17 +18,23 @@ const variants: Record<ButtonVariant, string> = {
 
 type ButtonProps = Omit<ComponentProps<'button'>, 'className'> & {
   variant?: ButtonVariant
+  /** Not ready for a moment: ignores presses without looking switched off. */
+  waiting?: boolean
 }
 
 /** Does something on this page, such as sending a form. */
 export function Button({
   variant = 'primary',
   type = 'button',
+  waiting = false,
+  disabled,
   ...props
 }: ButtonProps) {
   return (
     <button
       type={type}
+      disabled={disabled || waiting}
+      data-waiting={waiting || undefined}
       className={`${shared} ${variants[variant]}`}
       {...props}
     />

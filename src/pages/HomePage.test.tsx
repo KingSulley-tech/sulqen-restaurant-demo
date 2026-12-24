@@ -47,7 +47,7 @@ describe('booking section', () => {
     fireEvent.change(screen.getByLabelText('Guests'), {
       target: { value: '4 guests' },
     })
-    fireEvent.click(screen.getByRole('button', { name: 'Reserve this table' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
 
     await screen.findByRole('heading', { level: 1, name: 'Reservations' })
     const value = (label: string) =>

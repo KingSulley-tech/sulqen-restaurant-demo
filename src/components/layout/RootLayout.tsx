@@ -2,9 +2,11 @@ import { useEffect, useRef } from 'react'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { SiteFooter } from './SiteFooter.tsx'
 import { SiteHeader } from './SiteHeader.tsx'
+import { usePageInfo } from './usePageInfo.ts'
 
 /** The frame around every page: header, page, footer. */
 export function RootLayout() {
+  usePageInfo()
   const location = useLocation()
   const mainRef = useRef<HTMLElement>(null)
   const previous = useRef(location)

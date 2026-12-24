@@ -18,7 +18,7 @@ export function FilterGroup({
   return (
     <fieldset
       aria-label={label}
-      className={`flex min-w-0 gap-x-7 ${oneLine ? 'scrollbar-none overflow-x-auto max-lg:-mr-gutter max-lg:pr-gutter' : 'flex-wrap'}`}
+      className={`flex min-w-0 gap-x-5 sm:gap-x-7 ${oneLine ? 'scrollbar-none overflow-x-auto max-lg:-mr-gutter max-lg:pr-gutter' : 'flex-wrap'}`}
     >
       {options.map((option) => (
         <button

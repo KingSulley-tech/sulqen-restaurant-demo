@@ -1,4 +1,3 @@
-import { PageMeta } from '../components/layout/PageMeta.tsx'
 import { Actions } from '../sections/design-system/Actions.tsx'
 import { Cards } from '../sections/design-system/Cards.tsx'
 import { Colour } from '../sections/design-system/Colour.tsx'
@@ -11,7 +10,6 @@ import { Typography } from '../sections/design-system/Typography.tsx'
 export function DesignSystemPage() {
   return (
     <>
-      <PageMeta title="Design system" />
       <Intro />
       <Colour />
       <Typography />

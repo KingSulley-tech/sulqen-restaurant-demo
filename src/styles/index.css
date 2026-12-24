@@ -1,6 +1,5 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/newsreader/opsz.css';
-@import '@fontsource-variable/instrument-sans/wght.css';
+@import './fonts.css';
 @import './tokens.css';
 @import './tones.css';
 
@@ -39,6 +38,7 @@
   h1,
   h2,
   h3 {
+    overflow-wrap: break-word;
     text-wrap: balance;
   }
 

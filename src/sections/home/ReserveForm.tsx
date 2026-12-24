@@ -3,15 +3,18 @@ import { useNavigate } from 'react-router'
 import { Button } from '../../components/ui/Button.tsx'
 import { SelectField } from '../../components/ui/Field.tsx'
 import { guestOptions, openDays, timesOn } from '../../data/booking.ts'
+import { useOpenedAt } from '../../data/useOpenedAt.ts'
 
 /** Starts an enquiry: the choices carry over to the Reservations page. */
 export function ReserveForm() {
   const navigate = useNavigate()
-  const [days] = useState(() => openDays(new Date(), 20))
-  const [date, setDate] = useState(days[0]?.value ?? '')
+  const today = useOpenedAt()
+  const days = today ? openDays(today, 20) : []
+  const [chosenDate, setChosenDate] = useState('')
   const [guests, setGuests] = useState('2 guests')
   const [chosenTime, setChosenTime] = useState('19:00')
 
+  const date = chosenDate || (days[0]?.value ?? '')
   const times = timesOn(date)
   // A late weekend time may not exist on the newly chosen day.
   const time = times.includes(chosenTime) ? chosenTime : (times.at(-1) ?? '')
@@ -31,7 +34,7 @@ export function ReserveForm() {
           label="Evening"
           options={days}
           value={date}
-          onChange={(event) => setDate(event.target.value)}
+          onChange={(event) => setChosenDate(event.target.value)}
         />
       </div>
       <SelectField
@@ -47,8 +50,13 @@ export function ReserveForm() {
         onChange={(event) => setGuests(event.target.value)}
       />
       <div className="col-span-2 mt-2 flex flex-col gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-start xl:flex-row xl:items-center">
-        <Button type="submit">Reserve this table</Button>
-        <p className="text-small">Demonstration only. No booking is made.</p>
+        <Button type="submit" waiting={!today}>
+          Continue
+        </Button>
+        <p className="text-small">
+          Demonstration only. No booking is made.
+          <noscript> This form needs JavaScript.</noscript>
+        </p>
       </div>
     </form>
   )

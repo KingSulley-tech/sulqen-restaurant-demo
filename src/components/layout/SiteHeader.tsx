@@ -1,4 +1,3 @@
-import { useMotionValueEvent, useScroll } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { navigation, site } from '../../data/site.ts'
@@ -7,14 +6,20 @@ import { MobileMenu } from './MobileMenu.tsx'
 
 /** Steps aside while reading down the page and returns on the way back up. */
 export function SiteHeader() {
-  const { scrollY } = useScroll()
   const [hidden, setHidden] = useState(false)
 
-  useMotionValueEvent(scrollY, 'change', (position) => {
-    const moved = position - (scrollY.getPrevious() ?? 0)
-    if (position < 120) setHidden(false)
-    else if (Math.abs(moved) > 4) setHidden(moved > 0)
-  })
+  useEffect(() => {
+    let previous = window.scrollY
+    function follow() {
+      const position = window.scrollY
+      const moved = position - previous
+      previous = position
+      if (position < 120) setHidden(false)
+      else if (Math.abs(moved) > 4) setHidden(moved > 0)
+    }
+    window.addEventListener('scroll', follow, { passive: true })
+    return () => window.removeEventListener('scroll', follow)
+  }, [])
 
   // Lets bars that stick below the header follow it (see --header-offset).
   useEffect(() => {

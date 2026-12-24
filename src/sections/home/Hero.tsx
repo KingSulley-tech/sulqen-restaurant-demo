@@ -20,7 +20,7 @@ export function Hero() {
             photo={photos.hearth}
             shape="fill"
             focus="50% 68%"
-            sizes="(min-width: 1024px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 50vw, 75vw"
             priority
           />
         </div>
@@ -33,7 +33,8 @@ export function Hero() {
         </p>
         <div>
           <h1 id="hero-title" className="font-display text-display">
-            Cooked <span className="whitespace-nowrap">over oak</span>
+            Cooked{' '}
+            <span className="min-[22rem]:whitespace-nowrap">over oak</span>
           </h1>
           <p className="mt-5 max-w-[34ch] text-lead text-muted lg:mt-9">
             One hearth, one long evening, and a menu that changes with the wood.

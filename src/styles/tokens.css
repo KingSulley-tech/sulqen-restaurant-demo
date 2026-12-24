@@ -17,8 +17,9 @@
   --color-ember-deep: #9c3d15;
 
   --font-*: initial;
-  --font-display: 'Newsreader Variable', Georgia, serif;
-  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-display: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
+  --font-sans:
+    'Instrument Sans', 'Instrument Sans Fallback', system-ui, sans-serif;
 
   /*
    * Type: each size grows smoothly from a 320px phone to a 1440px desktop.

@@ -60,26 +60,23 @@ export function SiteFooter() {
           </FooterGroup>
           <FooterGroup title="Follow" className="lg:col-span-2">
             <ul>
-              {social.map(({ label, href }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={linkStyle}
-                  >
-                    {label}
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
+              {social.map((network) => (
+                <li key={network} className="flex min-h-11 items-center">
+                  {network}
                 </li>
               ))}
             </ul>
-            <p className="mt-2 text-small text-muted">Placeholder links</p>
+            <p className="mt-2 text-small text-muted">
+              Placeholders, no accounts yet
+            </p>
           </FooterGroup>
         </div>
         <div className="mt-group flex flex-col gap-2 border-t border-joint pt-6 text-small text-muted md:flex-row md:justify-between">
           <p>Ashlar is a fictional restaurant, created as a demonstration.</p>
-          <p>Designed and built by SULQEN Creative Technology Studio</p>
+          <p>
+            Website by <span className="text-ink">SULQEN</span>, Creative
+            Technology Studio
+          </p>
         </div>
       </div>
     </footer>

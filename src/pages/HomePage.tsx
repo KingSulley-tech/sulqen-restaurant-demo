@@ -1,4 +1,3 @@
-import { PageMeta } from '../components/layout/PageMeta.tsx'
 import { Dishes } from '../sections/home/Dishes.tsx'
 import { Hero } from '../sections/home/Hero.tsx'
 import { Night } from '../sections/home/Night.tsx'
@@ -9,7 +8,6 @@ import { Reserve } from '../sections/home/Reserve.tsx'
 export function HomePage() {
   return (
     <>
-      <PageMeta />
       <Hero />
       <Noon />
       <Dishes />

@@ -13,11 +13,17 @@ type PhotoProps = {
   shape?: keyof typeof shapes
   /** The part to keep in view when cropped, e.g. "50% 70%". */
   focus?: string
-  /** How wide the photo appears, so phones download smaller files. */
+  /**
+   * How wide the photo appears, so phones download smaller files. Opening
+   * photos say 75vw on phones: still sharp, and much quicker to arrive.
+   */
   sizes: string
   /** Turn on for a photo visible as soon as the page opens. */
   priority?: boolean
 }
+
+const sourceSet = (files: PhotoSource['avif']) =>
+  files.map(({ src, width }) => `${src} ${width}w`).join(', ')
 
 export function Photo({
   photo,
@@ -28,19 +34,26 @@ export function Photo({
 }: PhotoProps) {
   return (
     <div className={`overflow-hidden bg-block ${shapes[shape]}`}>
-      <img
-        sizes={sizes}
-        srcSet={photo.files
-          .map(({ src, width }) => `${src} ${width}w`)
-          .join(', ')}
-        src={photo.files.at(-1)?.src}
-        alt={photo.alt}
-        loading={priority ? 'eager' : 'lazy'}
-        fetchPriority={priority ? 'high' : 'auto'}
-        decoding="async"
-        style={{ objectPosition: focus }}
-        className="size-full object-cover"
-      />
+      <picture className="contents">
+        <source
+          type="image/avif"
+          sizes={sizes}
+          srcSet={sourceSet(photo.avif)}
+        />
+        <img
+          sizes={sizes}
+          srcSet={sourceSet(photo.webp)}
+          src={photo.webp.at(-1)?.src}
+          width={photo.size[0]}
+          height={photo.size[1]}
+          alt={photo.alt}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : 'auto'}
+          decoding="async"
+          style={{ objectPosition: focus }}
+          className="size-full object-cover"
+        />
+      </picture>
     </div>
   )
 }
