@@ -7,7 +7,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { build } from 'vite'
-import { headersFile } from './cloudflare-headers.js'
+import { headersFile, isCloudflareBuild } from './cloudflare-headers.js'
 
 const temporary = resolve('node_modules/.tmp/prerender')
 
@@ -19,8 +19,8 @@ const pageFiles = {
   '/design-system': 'src/pages/DesignSystemPage.tsx',
 }
 
-// Netlify provides the site's address as URL. On Cloudflare Pages it is a
-// setting you add. Without it, the tags that need a full address are left out.
+// Netlify provides the site's address as URL. On Cloudflare it is a setting
+// you add. Without it, the tags that need a full address are left out.
 const origin = process.env.URL?.replace(/\/+$/, '')
 
 await build({
@@ -107,10 +107,9 @@ ${urls.join('\n')}
 }
 await writeFile('dist/robots.txt', `${robots.join('\n')}\n`)
 
-// Cloudflare Pages sets CF_PAGES while it builds. Netlify doesn't.
 const headers = headersFile({
   listedInSearch,
-  onCloudflare: process.env.CF_PAGES === '1',
+  onCloudflare: isCloudflareBuild(process.env),
 })
 if (headers) await writeFile('dist/_headers', headers)
 

@@ -1,0 +1,10 @@
+// Cloudflare reads this file. The site is only files, so there is no Worker script.
+{
+  "name": "ashlar",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    // Unknown addresses show dist/404.html.
+    "not_found_handling": "404-page",
+  },
+}

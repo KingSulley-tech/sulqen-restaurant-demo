@@ -13,6 +13,7 @@ dist-ssr
 *.local
 .env
 .netlify
+.wrangler
 
 # Editor directories and files
 .vscode/*

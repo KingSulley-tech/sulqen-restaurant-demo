@@ -1,6 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
-import { cloudflareHeaders, headersFile } from './cloudflare-headers.js'
+import {
+  cloudflareHeaders,
+  headersFile,
+  isCloudflareBuild,
+} from './cloudflare-headers.js'
 
 /** Reads the [[headers]] blocks, and stops at any line it doesn't understand. */
 function netlifyHeaders() {
@@ -37,6 +41,13 @@ test('Cloudflare and Netlify send the same security and caching headers', () => 
   ).toEqual(netlifyHeaders())
 })
 
+test('Cloudflare builds are recognised, and Netlify builds are not', () => {
+  expect(isCloudflareBuild({ CI: 'true', WORKERS_CI: '1' })).toBe(true)
+  expect(isCloudflareBuild({ CI: 'true', CF_PAGES: '1' })).toBe(true)
+  expect(isCloudflareBuild({ CI: 'true', NETLIFY: 'true' })).toBe(false)
+  expect(isCloudflareBuild({})).toBe(false)
+})
+
 test('Netlify gets only the search instruction in its headers file', () => {
   expect(headersFile({ listedInSearch: false, onCloudflare: false })).toBe(
     '/*\n  X-Robots-Tag: noindex\n',
@@ -58,4 +69,19 @@ test('Cloudflare gets every header, and the search instruction while hidden', ()
   }
   expect(hidden).toContain('/*\n  X-Robots-Tag: noindex\n')
   expect(listed).not.toContain('X-Robots-Tag')
+})
+
+test('Cloudflare serves the built files and the 404 page, with no script', () => {
+  // Plain JSON allows neither comments nor a comma after the last item.
+  const text = readFileSync('wrangler.jsonc', 'utf8')
+    .replace(/^\s*\/\/.*$/gm, '')
+    .replace(/,(\s*})/g, '$1')
+  const config = JSON.parse(text)
+
+  expect(config.name).toBe('ashlar')
+  expect(config.main).toBeUndefined()
+  expect(config.assets).toEqual({
+    directory: './dist',
+    not_found_handling: '404-page',
+  })
 })

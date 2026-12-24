@@ -1,6 +1,6 @@
 /**
- * Security and caching headers for Cloudflare Pages, which doesn't read
- * netlify.toml. Keep both the same: a test fails if they differ.
+ * Security and caching headers for Cloudflare, which doesn't read netlify.toml.
+ * Keep both the same: a test fails if they differ.
  */
 export const cloudflareHeaders = {
   '/*': {
@@ -15,6 +15,14 @@ export const cloudflareHeaders = {
   '/assets/*': {
     'Cache-Control': 'public, max-age=31536000, immutable',
   },
+}
+
+/**
+ * Cloudflare sets WORKERS_CI while it builds a Worker, and CF_PAGES while it
+ * builds a Pages project. Netlify sets neither.
+ */
+export function isCloudflareBuild(env) {
+  return env.WORKERS_CI === '1' || env.CF_PAGES === '1'
 }
 
 /**
