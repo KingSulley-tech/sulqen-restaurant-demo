@@ -6,6 +6,7 @@ type NavItemProps = {
   children: ReactNode
   /** inline: header on wide screens. stacked: full-height phone menu. */
   layout?: 'inline' | 'stacked'
+  onClick?: () => void
 }
 
 const layouts = {
@@ -16,9 +17,19 @@ const layouts = {
 }
 
 /** A navigation link. The page you are on is marked with a line of ember. */
-export function NavItem({ to, children, layout = 'inline' }: NavItemProps) {
+export function NavItem({
+  to,
+  children,
+  layout = 'inline',
+  onClick,
+}: NavItemProps) {
   return (
-    <NavLink to={to} end className={`transition-colors ${layouts[layout]}`}>
+    <NavLink
+      to={to}
+      end
+      onClick={onClick}
+      className={`transition-colors ${layouts[layout]}`}
+    >
       {children}
     </NavLink>
   )

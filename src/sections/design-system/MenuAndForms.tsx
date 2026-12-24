@@ -6,14 +6,9 @@ import { FilterGroup } from '../../components/ui/FilterGroup.tsx'
 import { MenuRow } from '../../components/ui/MenuRow.tsx'
 import { Section, SectionHeading } from '../../components/ui/Section.tsx'
 import { signatureDishes } from '../../data/dishes.ts'
+import { hours } from '../../data/site.ts'
 
 const diets = ['Everything', 'Vegetarian', 'Vegan', 'Gluten free']
-
-const hours = [
-  { term: 'Tuesday to Thursday', detail: '17:30 – 22:00' },
-  { term: 'Friday and Saturday', detail: '17:30 – 23:00' },
-  { term: 'Sunday and Monday', detail: 'Closed' },
-]
 
 export function MenuAndForms() {
   const [diet, setDiet] = useState('Everything')

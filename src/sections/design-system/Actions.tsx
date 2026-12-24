@@ -8,6 +8,7 @@ const tones = [
   { name: 'On charcoal', className: 'tone-charcoal border border-joint' },
   { name: 'On soot', className: 'tone-soot' },
   { name: 'On ivory', className: 'tone-ivory' },
+  { name: 'On ember', className: 'tone-ember' },
 ]
 
 const links = [
@@ -20,16 +21,17 @@ export function Actions() {
     <Section labelledBy="actions">
       <SectionHeading id="actions" title="Buttons and navigation">
         One primary button per view. On pale stone the fire is out, so the same
-        button turns charcoal by itself.
+        button turns charcoal by itself. The ember surface is for one section
+        per page: its main invitation.
       </SectionHeading>
-      <ul className="grid gap-joint lg:grid-cols-3">
+      <ul className="grid gap-joint md:grid-cols-2">
         {tones.map(({ name, className }) => (
           <li
             key={name}
             className={`flex flex-col gap-8 p-6 md:p-10 ${className}`}
           >
             <h3 className="font-display text-subheading">{name}</h3>
-            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button>Reserve a table</Button>
               <Button variant="secondary">View the menu</Button>
               <Button disabled>Fully booked</Button>

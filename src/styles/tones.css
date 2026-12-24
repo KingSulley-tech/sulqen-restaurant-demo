@@ -1,5 +1,5 @@
 /*
- * Tones: the three surfaces a section can sit on. Components ask for a role
+ * Tones: the surfaces a section can sit on. Components ask for a role
  * ("ink", "muted", "action") and the tone supplies the right colour, so every
  * component works on every surface.
  */
@@ -41,6 +41,22 @@
   --action-hover: var(--color-ember-bright);
   --on-action: var(--color-charcoal);
   color-scheme: dark;
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+/* The live ember: at most one section per page, for its main action. */
+@utility tone-ember {
+  --surface: var(--color-ember);
+  --block: var(--color-ember-bright);
+  --ink: var(--color-charcoal);
+  --muted: var(--color-charcoal);
+  --joint: rgb(23 21 19 / 0.35);
+  --accent: var(--color-charcoal);
+  --action: var(--color-charcoal);
+  --action-hover: var(--color-soot);
+  --on-action: var(--color-ivory);
+  color-scheme: light;
   background-color: var(--surface);
   color: var(--ink);
 }

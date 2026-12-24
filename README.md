@@ -2,7 +2,7 @@
 
 Premium restaurant website demonstration built by SULQEN Creative Technology Studio. Ashlar is a fictional modern wood-fire restaurant.
 
-**Status:** Stage 2, design system. The page designs are still to come.
+**Status:** Stage 3, header, footer and homepage. Menu, Our Story and Reservations are still to come.
 
 ## Run it on your computer
 

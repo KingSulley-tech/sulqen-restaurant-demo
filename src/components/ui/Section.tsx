@@ -4,6 +4,7 @@ const tones = {
   charcoal: 'tone-charcoal',
   soot: 'tone-soot',
   ivory: 'tone-ivory',
+  ember: 'tone-ember',
 }
 
 export type Tone = keyof typeof tones

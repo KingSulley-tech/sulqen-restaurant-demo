@@ -11,6 +11,8 @@ const shapes = {
 type PhotoProps = {
   photo: PhotoSource
   shape?: keyof typeof shapes
+  /** The part to keep in view when cropped, e.g. "50% 70%". */
+  focus?: string
   /** How wide the photo appears, so phones download smaller files. */
   sizes: string
   /** Turn on for a photo visible as soon as the page opens. */
@@ -20,6 +22,7 @@ type PhotoProps = {
 export function Photo({
   photo,
   shape = 'landscape',
+  focus,
   sizes,
   priority = false,
 }: PhotoProps) {
@@ -35,6 +38,7 @@ export function Photo({
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'}
         decoding="async"
+        style={{ objectPosition: focus }}
         className="size-full object-cover"
       />
     </div>

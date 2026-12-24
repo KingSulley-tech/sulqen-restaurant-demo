@@ -3,7 +3,7 @@ import { Section, SectionHeading } from '../../components/ui/Section.tsx'
 const styles = [
   {
     name: 'Display',
-    use: 'Once, on the homepage',
+    use: 'Homepage statements',
     className: 'font-display text-display text-balance',
     sample: 'Cooked over oak',
   },

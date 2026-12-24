@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import { routes } from './routes.tsx'
@@ -10,7 +16,7 @@ function openPage(path: string) {
 
 describe('page addresses', () => {
   it.each([
-    ['/', 'Ashlar', 'Ashlar | Modern wood-fire restaurant'],
+    ['/', 'Cooked over oak', 'Ashlar | Modern wood-fire restaurant'],
     ['/menu', 'Menu', 'Menu | Ashlar'],
     ['/story', 'Our Story', 'Our Story | Ashlar'],
     ['/reservations', 'Reservations', 'Reservations | Ashlar'],
@@ -26,7 +32,8 @@ describe('page addresses', () => {
 
   it('moves focus to the new page after following a link', async () => {
     openPage('/')
-    fireEvent.click(await screen.findByRole('link', { name: 'Menu' }))
+    const nav = await screen.findByRole('navigation', { name: 'Main' })
+    fireEvent.click(within(nav).getByRole('link', { name: 'Menu' }))
     await screen.findByRole('heading', { level: 1, name: 'Menu' })
     await waitFor(() =>
       expect(document.activeElement).toBe(screen.getByRole('main')),

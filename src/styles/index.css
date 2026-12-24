@@ -12,6 +12,11 @@
     text-size-adjust: 100%;
   }
 
+  /* Hold the page still behind an open menu. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   body {
     @apply tone-charcoal;
     min-height: 100svh;
@@ -36,14 +41,15 @@
   }
 
   ::selection {
-    background-color: var(--color-ember);
-    color: var(--color-charcoal);
+    background-color: var(--ink);
+    color: var(--surface);
   }
 
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
     ::after {
+      animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
   }
@@ -53,6 +59,33 @@
 @utility page-gutter {
   padding-left: max(var(--spacing-gutter), env(safe-area-inset-left));
   padding-right: max(var(--spacing-gutter), env(safe-area-inset-right));
+}
+
+/*
+ * For blocks that touch the edge of the screen: keeps their words in line with
+ * the rest of the page, even on very wide screens.
+ */
+@utility bleed-start {
+  padding-left: max(
+    var(--spacing-gutter),
+    env(safe-area-inset-left),
+    (100vw - var(--container-page)) / 2
+  );
+}
+
+@utility bleed-end {
+  padding-right: max(
+    var(--spacing-gutter),
+    env(safe-area-inset-right),
+    (100vw - var(--container-page)) / 2
+  );
+}
+
+/* The height left under the header when the page opens. */
+@utility min-h-first-screen {
+  min-height: calc(
+    100svh - var(--spacing-header) - env(safe-area-inset-top, 0px)
+  );
 }
 
 /*

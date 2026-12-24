@@ -25,6 +25,10 @@
    * Serif sizes: display, title, heading, subheading. Sans: lead, body, small.
    */
   --text-*: initial;
+  --text-wordmark: 1.75rem;
+  --text-wordmark--line-height: 1;
+  --text-wordmark--letter-spacing: -0.03em;
+  --text-wordmark--font-weight: 420;
   --text-display: clamp(4rem, 2.29rem + 8.57vw, 10rem);
   --text-display--line-height: 0.9;
   --text-display--letter-spacing: -0.045em;
@@ -53,6 +57,7 @@
   --spacing-gutter: clamp(1.25rem, 0.18rem + 5.36vw, 5rem);
   --spacing-group: clamp(2.5rem, 2.07rem + 2.14vw, 4rem);
   --spacing-section: clamp(5rem, 3.57rem + 7.14vw, 10rem);
+  --spacing-header: 4rem;
   --container-page: 90rem;
 
   /* Shape: blocks are square. Only things you press or type in are eased. */
@@ -67,4 +72,15 @@
   --ease-settle: cubic-bezier(0.2, 0.7, 0.2, 1);
   --default-transition-duration: 200ms;
   --default-transition-timing-function: var(--ease-settle);
+  --animate-kindle: kindle 1.1s var(--ease-settle) both;
+
+  /* The hero photo rises from its base, like a flame catching. */
+  @keyframes kindle {
+    from {
+      clip-path: inset(100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
 }

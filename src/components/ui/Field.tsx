@@ -60,7 +60,7 @@ export function TextField({ label, hint, error, ...props }: TextFieldProps) {
 
 type SelectFieldProps = FieldText &
   Omit<ComponentProps<'select'>, 'className' | 'children'> & {
-    options: string[]
+    options: (string | { value: string; label: string })[]
   }
 
 export function SelectField({
@@ -79,9 +79,17 @@ export function SelectField({
           {...field}
           className={`${control} cursor-pointer appearance-none pr-12`}
         >
-          {options.map((option) => (
-            <option key={option}>{option}</option>
-          ))}
+          {options.map((option) => {
+            const { value, label: text } =
+              typeof option === 'string'
+                ? { value: option, label: option }
+                : option
+            return (
+              <option key={value} value={value}>
+                {text}
+              </option>
+            )
+          })}
         </select>
         <svg
           aria-hidden="true"

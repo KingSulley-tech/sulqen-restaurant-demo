@@ -33,7 +33,7 @@ function contrast(a: string, b: string) {
 }
 
 // 4.5 is the WCAG AA minimum for normal-size text.
-describe.each(['charcoal', 'soot', 'ivory'])('text on %s', (tone) => {
+describe.each(['charcoal', 'soot', 'ivory', 'ember'])('text on %s', (tone) => {
   it.each([
     ['ink', 'surface'],
     ['ink', 'block'],
