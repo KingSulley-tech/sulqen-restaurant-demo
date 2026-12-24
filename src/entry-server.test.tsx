@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { findPage, notFoundPage, pages } from './data/pages.ts'
+import { findPage, notFoundPage, pages, robotsFor } from './data/pages.ts'
 import { renderHead, renderPage } from './entry-server.tsx'
 
 const origin = 'https://ashlar.example'
@@ -58,10 +58,16 @@ describe('page details', () => {
     expect(head.innerHTML).not.toContain('undefined')
   })
 
-  it('keeps the design guide and missing pages out of search', () => {
-    expect(readHead('/design-system').content('robots')).toBe('noindex')
-    expect(readHead('/nowhere').content('robots')).toBe('noindex')
-    expect(readHead('/story').content('robots')).toBe('index')
+  it('asks search engines not to list any page for now', () => {
+    for (const { path } of [...pages, notFoundPage]) {
+      expect(readHead(path).content('robots')).toBe('noindex')
+    }
+  })
+
+  it('keeps the guide and missing pages hidden once search is allowed', () => {
+    expect(robotsFor(findPage('/story'), true)).toBe('index')
+    expect(robotsFor(findPage('/design-system'), true)).toBe('noindex')
+    expect(robotsFor(notFoundPage, true)).toBe('noindex')
   })
 })
 

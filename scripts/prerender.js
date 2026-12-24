@@ -1,7 +1,7 @@
 /**
  * The last step of "npm run build". Turns each page into its own HTML file, so
  * it appears before JavaScript starts and search engines can read it. Also
- * writes sitemap.xml and robots.txt.
+ * writes the instructions for search engines.
  */
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
@@ -33,9 +33,8 @@ await build({
   },
 })
 
-const { notFoundPage, pages, renderHead, renderPage } = await import(
-  pathToFileURL(resolve(temporary, 'entry-server.js')).href
-)
+const { listedInSearch, notFoundPage, pages, renderHead, renderPage } =
+  await import(pathToFileURL(resolve(temporary, 'entry-server.js')).href)
 
 let template = await readFile('dist/index.html', 'utf8')
 const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'))
@@ -88,8 +87,13 @@ for (const page of [...pages, notFoundPage]) {
   await writeFile(file, html)
 }
 
+// Search engines must be able to open the pages to see that they ask not to be
+// listed, so robots.txt always lets them in.
 const robots = ['User-agent: *', 'Allow: /']
-if (origin) {
+if (!listedInSearch) {
+  // Netlify reads this file. It covers photos as well as pages.
+  await writeFile('dist/_headers', '/*\n  X-Robots-Tag: noindex\n')
+} else if (origin) {
   const urls = pages
     .filter(({ hidden }) => !hidden)
     .map(({ path }) => `  <url><loc>${origin}${path}</loc></url>`)
@@ -106,5 +110,10 @@ ${urls.join('\n')}
 await writeFile('dist/robots.txt', `${robots.join('\n')}\n`)
 
 console.log(
-  `Wrote ${pages.length + 1} pages${origin ? ` for ${origin}` : '. URL is not set, so share images, structured data and the sitemap were left out'}.`,
+  listedInSearch
+    ? 'Search engines may list this site.'
+    : 'Search engines are asked not to list this site.',
+)
+console.log(
+  `Wrote ${pages.length + 1} pages${origin ? ` for ${origin}` : '. URL is not set, so share images and structured data were left out'}.`,
 )

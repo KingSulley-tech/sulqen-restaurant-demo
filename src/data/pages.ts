@@ -10,6 +10,17 @@ export type PageInfo = {
   hidden?: boolean
 }
 
+/**
+ * Whether search engines may list the site. While this is false, every page
+ * asks not to be listed, but anyone with the link can still open it.
+ */
+export const listedInSearch = false
+
+/** The instruction to search engines for one page. */
+export function robotsFor(page: PageInfo, listed: boolean = listedInSearch) {
+  return listed && !page.hidden ? 'index' : 'noindex'
+}
+
 /** What search engines and shared links say about each page. */
 export const pages: PageInfo[] = [
   {

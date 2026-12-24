@@ -6,13 +6,13 @@ A restaurant website designed and built by SULQEN, Creative Technology Studio, a
 
 ## Pages
 
-| Address          | Page                                                      |
-| ---------------- | --------------------------------------------------------- |
-| `/`              | Homepage                                                  |
-| `/menu`          | Menu, filtered by course and dietary need                 |
-| `/story`         | Our Story                                                 |
-| `/reservations`  | Demonstration reservation form                            |
-| `/design-system` | Guide to colours, type and components, hidden from search |
+| Address          | Page                                      |
+| ---------------- | ----------------------------------------- |
+| `/`              | Homepage                                  |
+| `/menu`          | Menu, filtered by course and dietary need |
+| `/story`         | Our Story                                 |
+| `/reservations`  | Demonstration reservation form            |
+| `/design-system` | Guide to colours, type and components     |
 
 ## Run it on your computer
 
@@ -44,7 +44,11 @@ The settings are already in `netlify.toml`, so there is nothing to fill in.
 
 Each later push to that branch updates the site. To undo a release, open **Deploys**, pick an earlier one and publish it.
 
-No passwords or keys are needed. Netlify supplies the site's address in a variable called `URL`, which the build uses for share images, structured data and the sitemap. After changing to your own domain, deploy once more so those pick it up. To see them locally, run `URL=https://example.com npm run build`.
+No passwords or keys are needed. Netlify supplies the site's address in a variable called `URL`, which the build uses for share images, structured data and, when search is allowed, the sitemap. After changing to your own domain, deploy once more so those pick it up. To see them locally, run `URL=https://example.com npm run build`.
+
+## Search engines
+
+For now the site asks Google and other search engines not to list it. Anyone with the link can still open and share it. To allow listing later, set `listedInSearch` to `true` in `src/data/pages.ts` and deploy again. That also creates the sitemap.
 
 ## How it works
 

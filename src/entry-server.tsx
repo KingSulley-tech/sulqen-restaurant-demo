@@ -7,13 +7,19 @@ import {
 } from 'react-router'
 import sansFont from './assets/fonts/instrument-sans.woff2'
 import displayFont from './assets/fonts/newsreader.woff2'
-import { notFoundPage, pages, type PageInfo } from './data/pages.ts'
+import {
+  listedInSearch,
+  notFoundPage,
+  pages,
+  robotsFor,
+  type PageInfo,
+} from './data/pages.ts'
 import { site } from './data/site.ts'
 import { structuredData } from './data/structured-data.ts'
 import { routes } from './routes.tsx'
 
 // Used by scripts/prerender.js, while building, to write each page's HTML.
-export { notFoundPage, pages }
+export { listedInSearch, notFoundPage, pages }
 
 const escape = (text: string) =>
   text
@@ -29,7 +35,7 @@ export function renderHead(page: PageInfo, origin?: string) {
   const tags = [
     `<title>${escape(page.title)}</title>`,
     meta('name', 'description', page.description),
-    meta('name', 'robots', page.hidden ? 'noindex' : 'index'),
+    meta('name', 'robots', robotsFor(page)),
     ...[displayFont, sansFont].map(
       (href) =>
         `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin />`,
