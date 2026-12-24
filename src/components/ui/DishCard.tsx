@@ -1,6 +1,7 @@
 import type { Dish } from '../../data/dishes.ts'
 import { Photo } from './Photo.tsx'
-import { TagList } from './Tag.tsx'
+import { Price } from './Price.tsx'
+import { DishTags } from './Tag.tsx'
 
 type DishCardProps = { dish: Dish }
 
@@ -20,12 +21,10 @@ export function DishCard({ dish }: DishCardProps) {
       <div className="flex grow flex-col gap-4 p-5 pb-6 md:p-7">
         <div className="flex items-baseline justify-between gap-6">
           <h3 className="font-display text-subheading">{dish.name}</h3>
-          <p className="font-display text-subheading tabular-nums">
-            {dish.price}
-          </p>
+          <Price amount={dish.price} currency />
         </div>
         <p className="-mt-2 text-muted">{dish.description}</p>
-        {dish.dietary && <TagList tags={dish.dietary} />}
+        <DishTags dish={dish} />
       </div>
     </article>
   )

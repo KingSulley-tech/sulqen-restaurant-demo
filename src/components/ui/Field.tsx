@@ -9,7 +9,7 @@ type FieldText = {
 }
 
 const control =
-  'min-h-13 w-full rounded-control border border-muted bg-block px-4 py-3 text-body text-ink transition-colors placeholder:text-muted hover:border-ink aria-invalid:border-accent aria-invalid:ring-1 aria-invalid:ring-accent'
+  'min-h-13 w-full min-w-0 rounded-control border border-muted bg-block px-4 py-3 text-body text-ink transition-colors placeholder:text-muted hover:border-ink aria-invalid:border-accent aria-invalid:ring-1 aria-invalid:ring-accent'
 
 function useField({ hint, error }: FieldText) {
   const id = useId()
@@ -53,7 +53,11 @@ export function TextField({ label, hint, error, ...props }: TextFieldProps) {
   const field = useField({ label, hint, error })
   return (
     <FieldFrame id={field.id} label={label} hint={hint} error={error}>
-      <input {...props} {...field} className={control} />
+      <input
+        {...props}
+        {...field}
+        className={`${control} appearance-none text-left`}
+      />
     </FieldFrame>
   )
 }
@@ -99,6 +103,23 @@ export function SelectField({
           <path d="m1 1.5 5 5 5-5" />
         </svg>
       </div>
+    </FieldFrame>
+  )
+}
+
+type TextAreaFieldProps = FieldText &
+  Omit<ComponentProps<'textarea'>, 'className'>
+
+export function TextAreaField({
+  label,
+  hint,
+  error,
+  ...props
+}: TextAreaFieldProps) {
+  const field = useField({ label, hint, error })
+  return (
+    <FieldFrame id={field.id} label={label} hint={hint} error={error}>
+      <textarea rows={4} {...props} {...field} className={control} />
     </FieldFrame>
   )
 }

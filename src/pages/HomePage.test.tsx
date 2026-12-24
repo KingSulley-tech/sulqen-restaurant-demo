@@ -16,38 +16,46 @@ describe('phone menu', () => {
 
     const menu = screen.getByRole('dialog', { name: 'Navigation' })
     fireEvent.click(within(menu).getByRole('link', { name: 'Our Story' }))
-    await screen.findByRole('heading', { level: 1, name: 'Our Story' })
+    await screen.findByRole('heading', {
+      level: 1,
+      name: 'Built around a fire',
+    })
     expect(opener.getAttribute('aria-expanded')).toBe('false')
   })
 })
 
-describe('reservation', () => {
-  it('takes keyboard users to the form from any reserve link', async () => {
-    const header = screen.getByRole('banner')
-    fireEvent.click(within(header).getByRole('link', { name: /^Reserve/ }))
+describe('booking section', () => {
+  it('receives keyboard focus from the hero button', async () => {
+    fireEvent.click(
+      within(screen.getByRole('main')).getByRole('link', {
+        name: 'Reserve a table',
+      }),
+    )
     const section = await screen.findByRole('region', {
       name: 'Sit close to the fire',
     })
     expect(document.activeElement).toBe(section)
   })
 
-  it('confirms the choice, says it is a demonstration, and can be changed', () => {
-    fireEvent.change(screen.getByLabelText('Guests'), {
-      target: { value: '4 guests' },
-    })
+  it('carries the chosen evening to the Reservations page', async () => {
+    const evening = screen.getByLabelText<HTMLSelectElement>('Evening')
+    const chosen = evening.options[3]?.value
+    fireEvent.change(evening, { target: { value: chosen } })
     fireEvent.change(screen.getByLabelText('Time'), {
       target: { value: '18:30' },
     })
+    fireEvent.change(screen.getByLabelText('Guests'), {
+      target: { value: '4 guests' },
+    })
     fireEvent.click(screen.getByRole('button', { name: 'Reserve this table' }))
 
-    const result = screen.getByRole('region', { name: 'Your table' })
-    expect(result.textContent).toContain('18:30, 4 guests')
-    expect(result.textContent).toContain('nothing has been booked')
-    expect(document.activeElement).toBe(result)
-
-    fireEvent.click(screen.getByRole('button', { name: 'Change the details' }))
-    expect(screen.getByLabelText<HTMLSelectElement>('Guests').value).toBe(
+    await screen.findByRole('heading', { level: 1, name: 'Reservations' })
+    const value = (label: string) =>
+      screen.getByLabelText<HTMLInputElement>(label).value
+    expect([value('Date'), value('Time'), value('Guests')]).toEqual([
+      chosen,
+      '18:30',
       '4 guests',
-    )
+    ])
   })
 })

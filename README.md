@@ -1,8 +1,8 @@
 # Ashlar: SULQEN restaurant demo
 
-Premium restaurant website demonstration built by SULQEN Creative Technology Studio. Ashlar is a fictional modern wood-fire restaurant.
+Premium restaurant website demonstration built by SULQEN Creative Technology Studio. Ashlar is a fictional modern wood-fire restaurant in Accra, Ghana. Its people, contact details and social links are placeholders, and reservations are a demonstration: nothing is sent or booked.
 
-**Status:** Stage 3, header, footer and homepage. Menu, Our Story and Reservations are still to come.
+**Status:** Stage 4, all pages built. Polish and launch are still to come.
 
 ## Run it on your computer
 

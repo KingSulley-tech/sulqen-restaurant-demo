@@ -1,7 +1,7 @@
 import { useMotionValueEvent, useScroll } from 'motion/react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { navigation, reserveLink, site } from '../../data/site.ts'
+import { navigation, site } from '../../data/site.ts'
 import { NavItem } from '../ui/NavItem.tsx'
 import { MobileMenu } from './MobileMenu.tsx'
 
@@ -15,6 +15,11 @@ export function SiteHeader() {
     if (position < 120) setHidden(false)
     else if (Math.abs(moved) > 4) setHidden(moved > 0)
   })
+
+  // Lets bars that stick below the header follow it (see --header-offset).
+  useEffect(() => {
+    document.documentElement.dataset.header = hidden ? 'hidden' : 'shown'
+  }, [hidden])
 
   return (
     <header
@@ -39,7 +44,7 @@ export function SiteHeader() {
             </ul>
           </nav>
           <Link
-            {...reserveLink}
+            to="/reservations"
             className="group inline-flex min-h-11 items-center px-1"
           >
             <span className="underline decoration-accent decoration-1 underline-offset-[0.4em] group-hover:decoration-2">

@@ -1,24 +1,20 @@
 import { useState } from 'react'
 import { Button } from '../../components/ui/Button.tsx'
 import { DetailList } from '../../components/ui/DetailList.tsx'
-import { SelectField, TextField } from '../../components/ui/Field.tsx'
+import {
+  SelectField,
+  TextAreaField,
+  TextField,
+} from '../../components/ui/Field.tsx'
 import { FilterGroup } from '../../components/ui/FilterGroup.tsx'
 import { MenuRow } from '../../components/ui/MenuRow.tsx'
 import { Section, SectionHeading } from '../../components/ui/Section.tsx'
-import { signatureDishes } from '../../data/dishes.ts'
+import { diets, signatureDishes, suitsDiet } from '../../data/dishes.ts'
 import { hours } from '../../data/site.ts'
 
-const diets = ['Everything', 'Vegetarian', 'Vegan', 'Gluten free']
-
 export function MenuAndForms() {
-  const [diet, setDiet] = useState('Everything')
-  // A vegan dish also suits vegetarians.
-  const dishes = signatureDishes.filter(
-    ({ dietary = [] }) =>
-      diet === 'Everything' ||
-      dietary.includes(diet) ||
-      (diet === 'Vegetarian' && dietary.includes('Vegan')),
-  )
+  const [diet, setDiet] = useState('Any')
+  const dishes = signatureDishes.filter((dish) => suitsDiet(dish, diet))
 
   return (
     <>
@@ -75,6 +71,9 @@ export function MenuAndForms() {
             hint="Optional"
             placeholder="A birthday, perhaps"
           />
+          <div className="md:col-span-2">
+            <TextAreaField label="Notes" hint="Optional" />
+          </div>
           <div className="flex flex-col sm:flex-row md:col-span-2">
             <Button type="submit">Request this table</Button>
           </div>

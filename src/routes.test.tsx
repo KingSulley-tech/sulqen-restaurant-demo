@@ -18,7 +18,7 @@ describe('page addresses', () => {
   it.each([
     ['/', 'Cooked over oak', 'Ashlar | Modern wood-fire restaurant'],
     ['/menu', 'Menu', 'Menu | Ashlar'],
-    ['/story', 'Our Story', 'Our Story | Ashlar'],
+    ['/story', 'Built around a fire', 'Our Story | Ashlar'],
     ['/reservations', 'Reservations', 'Reservations | Ashlar'],
     ['/design-system', 'Ashlar', 'Design system | Ashlar'],
     ['/no-such-page', 'Page not found', 'Page not found | Ashlar'],

@@ -35,17 +35,12 @@ export function SiteFooter() {
                   {line}
                 </span>
               ))}
-              <a
-                href={contact.phone.href}
-                className={`mt-3 text-ink ${linkStyle}`}
-              >
-                {contact.phone.label}
-              </a>
-              <br />
-              <a href={contact.email.href} className={`text-ink ${linkStyle}`}>
-                {contact.email.label}
-              </a>
+              <span className="mt-4 block">{contact.phone}</span>
+              <span className="block">{contact.email}</span>
             </address>
+            <p className="mt-4 text-small text-muted">
+              Placeholder contact details
+            </p>
           </div>
           <FooterGroup title="Hours" className="col-span-2 lg:col-span-5">
             <DetailList items={hours} />
@@ -79,12 +74,11 @@ export function SiteFooter() {
                 </li>
               ))}
             </ul>
+            <p className="mt-2 text-small text-muted">Placeholder links</p>
           </FooterGroup>
         </div>
         <div className="mt-group flex flex-col gap-2 border-t border-joint pt-6 text-small text-muted md:flex-row md:justify-between">
-          <p>
-            Ashlar is a fictional restaurant. Its contact details are invented.
-          </p>
+          <p>Ashlar is a fictional restaurant, created as a demonstration.</p>
           <p>Designed and built by SULQEN Creative Technology Studio</p>
         </div>
       </div>

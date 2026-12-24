@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { contact, navigation, reserveLink, site } from '../../data/site.ts'
+import { contact, navigation, site } from '../../data/site.ts'
 import { ButtonLink } from '../ui/Button.tsx'
 import { NavItem } from '../ui/NavItem.tsx'
 
@@ -71,7 +71,7 @@ export function MobileMenu() {
             </svg>
           </button>
         </div>
-        <nav aria-label="Phone" className="mt-6">
+        <nav aria-label="All pages" className="mt-6">
           <ul className="divide-y divide-joint border-y border-joint">
             {navigation.map(({ label, path }) => (
               <li key={path}>
@@ -86,14 +86,9 @@ export function MobileMenu() {
           <p className="text-muted">
             Dinner, Tuesday to Saturday
             <br />
-            <a
-              href={contact.phone.href}
-              className="inline-flex min-h-11 items-center text-ink"
-            >
-              {contact.phone.label}
-            </a>
+            {contact.address.join(', ')}
           </p>
-          <ButtonLink {...reserveLink} onClick={closeMenu}>
+          <ButtonLink to="/reservations" onClick={closeMenu}>
             Reserve a table
           </ButtonLink>
         </div>

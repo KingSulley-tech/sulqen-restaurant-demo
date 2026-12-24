@@ -1,3 +1,5 @@
+import type { Dish } from '../../data/dishes.ts'
+
 type TagProps = { children: string }
 
 /** A short dietary label. Always whole words, never initials to decode. */
@@ -9,9 +11,14 @@ export function Tag({ children }: TagProps) {
   )
 }
 
-type TagListProps = { tags: string[] }
+type DishTagsProps = { dish: Dish }
 
-export function TagList({ tags }: TagListProps) {
+/** Everything a guest with dietary needs should know about a dish. */
+export function DishTags({ dish }: DishTagsProps) {
+  const tags = [...(dish.dietary ?? [])]
+  if (dish.contains) tags.push(`Contains ${dish.contains}`)
+  if (tags.length === 0) return null
+
   return (
     <ul aria-label="Dietary information" className="flex flex-wrap gap-2">
       {tags.map((tag) => (

@@ -11,8 +11,8 @@ export function DetailList({ items }: DetailListProps) {
           key={term}
           className="flex justify-between gap-6 border-t border-joint py-4"
         >
-          <dt className="text-muted">{term}</dt>
-          <dd className="text-right whitespace-nowrap tabular-nums">
+          <dt className="shrink-0 text-muted">{term}</dt>
+          <dd className="min-w-0 text-right wrap-anywhere tabular-nums">
             {detail}
           </dd>
         </div>

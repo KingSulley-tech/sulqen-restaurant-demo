@@ -12,6 +12,17 @@
     text-size-adjust: 100%;
   }
 
+  /* The height the header takes at this moment: nothing while it is away. */
+  html {
+    --header-offset: calc(
+      var(--spacing-header) + env(safe-area-inset-top, 0px)
+    );
+  }
+
+  html[data-header='hidden'] {
+    --header-offset: env(safe-area-inset-top, 0px);
+  }
+
   /* Hold the page still behind an open menu. */
   html:has(dialog[open]) {
     overflow: hidden;
@@ -107,5 +118,13 @@
     > :nth-child(4n) {
       grid-column: span 7;
     }
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
