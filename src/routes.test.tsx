@@ -1,0 +1,34 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { createMemoryRouter, RouterProvider } from 'react-router'
+import { describe, expect, it } from 'vitest'
+import { routes } from './routes.tsx'
+
+function openPage(path: string) {
+  const router = createMemoryRouter(routes, { initialEntries: [path] })
+  render(<RouterProvider router={router} />)
+}
+
+describe('page addresses', () => {
+  it.each([
+    ['/', 'Ashlar', 'Ashlar | Modern wood-fire restaurant'],
+    ['/menu', 'Menu', 'Menu | Ashlar'],
+    ['/story', 'Our Story', 'Our Story | Ashlar'],
+    ['/reservations', 'Reservations', 'Reservations | Ashlar'],
+    ['/no-such-page', 'Page not found', 'Page not found | Ashlar'],
+  ])('%s shows "%s"', async (path, heading, title) => {
+    openPage(path)
+    expect(
+      await screen.findByRole('heading', { level: 1, name: heading }),
+    ).toBeTruthy()
+    expect(document.title).toBe(title)
+  })
+
+  it('moves focus to the new page after following a link', async () => {
+    openPage('/')
+    fireEvent.click(await screen.findByRole('link', { name: 'Menu' }))
+    await screen.findByRole('heading', { level: 1, name: 'Menu' })
+    await waitFor(() =>
+      expect(document.activeElement).toBe(screen.getByRole('main')),
+    )
+  })
+})

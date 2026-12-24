@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/instrument-sans/wght.css';
+
+/*
+ * Design tokens: the one place where Ashlar's colours and fonts are defined.
+ * Tailwind turns each colour into classes, e.g. bg-charcoal, text-ivory.
+ */
+@theme {
+  /* Remove Tailwind's stock palette so only brand colours can be used. */
+  --color-*: initial;
+  --color-charcoal: #171513;
+  --color-soot: #23201d;
+  --color-ash: #aba298;
+  --color-ivory: #f3ece0;
+  --color-ember: #e0703f;
+
+  --font-display: 'Newsreader Variable', Georgia, serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+
+  /* Grows smoothly from phone to desktop. */
+  --text-title: clamp(3.25rem, 1.9rem + 6.4vw, 8rem);
+  --text-title--line-height: 0.95;
+  --text-title--letter-spacing: -0.035em;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-charcoal);
+    color: var(--color-ivory);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100svh;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ember);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-ember);
+    color: var(--color-charcoal);
+  }
+}
+
+/* Page edges: roomy, and clear of phone notches. */
+@utility page-gutter {
+  padding-left: max(clamp(1.25rem, 5vw, 5rem), env(safe-area-inset-left));
+  padding-right: max(clamp(1.25rem, 5vw, 5rem), env(safe-area-inset-right));
+}
