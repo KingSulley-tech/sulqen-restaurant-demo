@@ -30,11 +30,7 @@ export function SiteFooter() {
           <div className="col-span-2 lg:col-span-3">
             <p className="font-display text-title">{site.name}</p>
             <address className="mt-5 text-muted not-italic">
-              {contact.address.map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
-              ))}
+              <span className="block">{contact.address}</span>
               <span className="mt-4 block">{contact.phone}</span>
               <span className="block">{contact.email}</span>
             </address>
@@ -42,7 +38,10 @@ export function SiteFooter() {
               Placeholder contact details
             </p>
           </div>
-          <FooterGroup title="Hours" className="col-span-2 lg:col-span-5">
+          <FooterGroup
+            title="Sample hours"
+            className="col-span-2 lg:col-span-5"
+          >
             <DetailList items={hours} />
           </FooterGroup>
           <FooterGroup title="Explore" className="lg:col-span-2">

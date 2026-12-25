@@ -114,4 +114,12 @@ describe('ready-made HTML', () => {
       expect(html).toMatch(/<button[^>]* disabled=""/)
     }
   })
+  it('marks the location and opening hours as made up', async () => {
+    for (const page of [...pages, notFoundPage]) {
+      const html = await renderPage(page)
+      expect(html).toContain('Accra, Ghana (fictional location)')
+      expect(html).toContain('Sample hours')
+      expect(html).not.toContain('Quarry Lane')
+    }
+  })
 })

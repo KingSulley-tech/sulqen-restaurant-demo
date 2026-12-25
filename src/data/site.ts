@@ -25,7 +25,7 @@ export const hours = [
  * a stranger. Replace them, and the note in the footer, with real details.
  */
 export const contact = {
-  address: ['14 Quarry Lane', 'Accra, Ghana'],
+  address: 'Accra, Ghana (fictional location)',
   phone: '+233 00 000 0000',
   email: 'hello@ashlar.example',
 }

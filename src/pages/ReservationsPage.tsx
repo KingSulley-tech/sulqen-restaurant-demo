@@ -57,7 +57,8 @@ export function ReservationsPage() {
             <h2 className="mt-8 mb-4 font-display text-heading">
               When you visit
             </h2>
-            <p className="mb-6 text-muted">{contact.address.join(', ')}</p>
+            <p className="mb-6 text-muted">{contact.address}</p>
+            <h3 className="mb-3 font-display text-subheading">Sample hours</h3>
             <DetailList items={hours} />
             <p className="mt-6 max-w-[44ch] text-muted">
               We hold a table for twenty minutes. Groups of seven or more share

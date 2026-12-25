@@ -38,7 +38,7 @@ export function MenuAndForms() {
             </ul>
           </div>
           <div className="lg:col-span-5">
-            <h3 className="mb-6 font-display text-heading">Opening hours</h3>
+            <h3 className="mb-6 font-display text-heading">Sample hours</h3>
             <DetailList items={hours} />
           </div>
         </div>

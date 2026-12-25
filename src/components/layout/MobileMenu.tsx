@@ -84,9 +84,9 @@ export function MobileMenu() {
         </nav>
         <div className="mt-auto flex flex-col gap-6 pt-10">
           <p className="text-muted">
-            Dinner, Tuesday to Saturday
+            Sample hours: dinner, Tuesday to Saturday
             <br />
-            {contact.address.join(', ')}
+            {contact.address}
           </p>
           <ButtonLink to="/reservations" onClick={closeMenu}>
             Reserve a table

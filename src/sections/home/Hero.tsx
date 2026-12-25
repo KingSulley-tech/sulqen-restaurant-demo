@@ -2,7 +2,7 @@ import { Photo } from '../../components/ui/Photo.tsx'
 import { ButtonLink } from '../../components/ui/Button.tsx'
 import { TextLink } from '../../components/ui/TextLink.tsx'
 import { photos } from '../../data/photos.ts'
-import { contact, reserveLink } from '../../data/site.ts'
+import { reserveLink } from '../../data/site.ts'
 
 /**
  * Fills exactly the first screen. On phones the photo takes whatever height
@@ -27,9 +27,7 @@ export function Hero() {
       </div>
       <div className="flex flex-col justify-between gap-group pt-7 pr-gutter pb-8 bleed-start lg:pt-12 lg:pb-16">
         <p className="hidden text-muted lg:block">
-          {contact.address.join(', ')}
-          <br />
-          Dinner, Tuesday to Saturday
+          Restaurant website concept by SULQEN
         </p>
         <div>
           <h1 id="hero-title" className="font-display text-display">
