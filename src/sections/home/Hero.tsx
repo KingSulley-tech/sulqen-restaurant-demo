@@ -14,7 +14,7 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="flex min-h-first-screen flex-col lg:grid lg:grid-cols-2"
     >
-      <div className="relative min-h-64 grow animate-kindle lg:order-last">
+      <div className="relative min-h-56 grow animate-kindle lg:order-last">
         <div className="absolute inset-0">
           <Photo
             photo={photos.hearth}
@@ -25,8 +25,8 @@ export function Hero() {
           />
         </div>
       </div>
-      <div className="flex flex-col justify-between gap-group pt-7 pr-gutter pb-8 bleed-start lg:pt-12 lg:pb-16">
-        <p className="hidden text-muted lg:block">
+      <div className="flex flex-col justify-between gap-3 pt-7 pr-gutter pb-8 bleed-start lg:gap-group lg:pt-12 lg:pb-16">
+        <p className="text-muted max-lg:text-small">
           Restaurant website concept by SULQEN
         </p>
         <div>
